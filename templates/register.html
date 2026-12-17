@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block title %}Register | Online Job Portal{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-7 col-lg-6">
+        <div class="form-card p-4 p-md-5">
+            <h2 class="h3 fw-bold text-center mb-2">Create an Account</h2>
+            <p class="text-muted text-center small mb-4">Register to apply for jobs and track your applications.</p>
+
+            <!-- Registration form sends POST data to register_view -->
+            <form method="post" novalidate>
+                <!-- {% csrf_token %} protects the form against Cross-Site Request Forgery attacks -->
+                {% csrf_token %}
+
+                <!-- Show non-field errors if any -->
+                {% if form.non_field_errors %}
+                    <div class="alert alert-danger">{{ form.non_field_errors }}</div>
+                {% endif %}
+
+                <!-- Loop over each field in UserRegisterForm -->
+                {% for field in form %}
+                <div class="mb-3">
+                    <label for="{{ field.id_for_label }}" class="form-label fw-semibold">{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.help_text %}
+                        <div class="form-text small">{{ field.help_text }}</div>
+                    {% endif %}
+                    {% if field.errors %}
+                        <div class="text-danger small mt-1">{{ field.errors|striptags }}</div>
+                    {% endif %}
+                </div>
+                {% endfor %}
+
+                <div class="d-grid mt-4">
+                    <button type="submit" class="btn btn-primary-custom text-white btn-lg">Register</button>
+                </div>
+            </form>
+
+            <hr class="my-4">
+            <p class="text-center small mb-0">
+                Already have an account? <a href="{% url 'login' %}" class="fw-semibold">Login here</a>
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}
